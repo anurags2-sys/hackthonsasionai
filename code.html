@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleFit — Wardrobe & Virtual Try-On</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">StyleFit</div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="explore">Explore</button>
+        <button class="tab" data-tab="tryon">Virtual Try-On</button>
+        <button class="tab" data-tab="helper">AI Helper</button>
+        <button class="tab" data-tab="you">You</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. EXPLORE TAB -->
+    <section id="explore" class="view active">
+      <div class="view-header">
+        <div>
+          <h1>Explore</h1>
+          <p class="subtitle">Curated looks tailored to your fit and palette.</p>
+        </div>
+        <div class="pills" id="filterPills">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="casual">Casual</button>
+          <button class="pill" data-filter="smart">Smart</button>
+          <button class="pill" data-filter="outerwear">Outerwear</button>
+        </div>
+      </div>
+
+      <div class="masonry" id="exploreGrid"></div>
+    </section>
+
+    <!-- 2. VIRTUAL TRY-ON TAB -->
+    <section id="tryon" class="view">
+      <div class="view-header">
+        <div>
+          <h1>Virtual Try-On</h1>
+          <p class="subtitle">Upload one clear photo and see how a garment fits.</p>
+        </div>
+      </div>
+
+      <div class="tryon-layout">
+        <div class="panel">
+          <h3 class="panel-title">Your Photo</h3>
+          <label class="dropzone" for="personUpload">
+            <img id="personPreview" class="preview-img hidden" alt="Your uploaded photo" />
+            <div id="personPlaceholder" class="dropzone-text">
+              <strong>Choose a photo</strong>
+              <span>PNG or JPG, front-facing, well-lit</span>
+            </div>
+            <input type="file" id="personUpload" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Selected Garment</h3>
+          <div class="selected-garment" id="selectedGarmentBox">
+            <p class="muted">Select any piece from Explore, or pick one below.</p>
+          </div>
+          <div class="garment-strip" id="garmentStrip"></div>
+          <button class="btn-primary" id="runTryOnBtn">Generate Try-On</button>
+          <p class="hint" id="tryOnStatus"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AI HELPER TAB -->
+    <section id="helper" class="view">
+      <div class="view-header">
+        <div>
+          <h1>AI Helper</h1>
+          <p class="subtitle">Ask for outfit pairings, sizing balance, or capsule ideas.</p>
+        </div>
+      </div>
+
+      <div class="chat-card">
+        <div class="chat-log" id="chatLog">
+          <div class="msg bot">
+            Tell me an occasion, weather, or piece you already own—I will suggest clean pairings from your preferences.
+          </div>
+        </div>
+        <form class="chat-input-row" id="chatForm">
+          <input type="text" id="chatInput" placeholder="e.g., Smart casual for a cool evening in Delhi" required />
+          <button type="submit" class="btn-primary">Ask</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. YOU TAB -->
+    <section id="you" class="view">
+      <div class="view-header">
+        <div>
+          <h1>You</h1>
+          <p class="subtitle">Preferences saved locally in your browser.</p>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div class="panel">
+          <h3 class="panel-title">Style Preferences</h3>
+          <label class="field">
+            <span>Preferred Fit</span>
+            <select id="prefFit">
+              <option value="Relaxed">Relaxed</option>
+              <option value="Tailored">Tailored</option>
+              <option value="Oversized">Oversized</option>
+              <option value="Slim">Slim</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Color Palette</span>
+            <select id="prefPalette">
+              <option value="Neutrals">Neutrals (Black, White, Grey, Stone)</option>
+              <option value="Earth Tones">Earth Tones (Olive, Brown, Cream)</option>
+              <option value="Cool Classic">Cool Classic (Navy, Charcoal, Slate)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Usual Occasion</span>
+            <input type="text" id="prefOccasion" placeholder="e.g., Campus, coffee, semi-formal" />
+          </label>
+          <button class="btn-primary" id="savePrefsBtn">Save Preferences</button>
+          <p class="hint" id="saveStatus"></p>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Saved Looks</h3>
+          <div id="savedList" class="saved-list">
+            <p class="muted">Looks you try on or bookmark will appear here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
